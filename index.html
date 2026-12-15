@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GIBEON MEDIA — Wedding, portrait and event photography. Stories captured with elegance.">
+  <meta name="theme-color" content="#090909">
+  <title>GIBEON MEDIA | Photography & Films</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090909;--panel:#111;--text:#f4f0e8;--muted:#aaa49a;--silver:#c8c6c1;--line:rgba(255,255,255,.13);--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300}
+    a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
+    .wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    .topline{height:3px;background:linear-gradient(90deg,transparent,#bdbbb5,transparent)}
+    header{position:absolute;z-index:5;top:3px;left:0;width:100%;border-bottom:1px solid rgba(255,255,255,.14)}
+    .nav{height:86px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;letter-spacing:.2em;font-size:13px;font-weight:600}
+    .brandmark{width:38px;height:38px;border:1px solid #bdbbb5;display:grid;place-items:center;font-family:var(--serif);font-size:18px;letter-spacing:0}
+    nav{display:flex;gap:30px;font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:#dedbd4}
+    nav a:hover,.text-link:hover{color:#fff}
+    .menu{display:none;background:none;color:white;border:1px solid var(--line);padding:9px 12px}
+    .hero{min-height:760px;height:100vh;max-height:900px;display:flex;align-items:center;position:relative;overflow:hidden;background:#151515}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.42) 55%,rgba(0,0,0,.22)),url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2200&q=85') center/cover}
+    .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090909 0%,transparent 24%,transparent 78%,rgba(0,0,0,.35))}
+    .hero-content{position:relative;z-index:1;padding-top:90px;max-width:720px}
+    .eyebrow{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#d1cec7}
+    h1,h2,h3{font-family:var(--serif);font-weight:400}
+    h1{font-size:clamp(64px,10vw,128px);line-height:.82;letter-spacing:.025em;margin:28px 0 25px}
+    h1 span{display:block;color:#c9c7c2;font-style:italic;margin-left:8vw}
+    .hero p{max-width:430px;color:#d0ccc4;font-size:14px;line-height:1.9}
+    .actions{display:flex;gap:14px;align-items:center;margin-top:35px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 24px;border:1px solid #d0cec8;font-size:10px;letter-spacing:.18em;text-transform:uppercase;transition:.25s}
+    .btn.primary{background:#d0cec8;color:#111}.btn:hover{background:#fff;color:#111;border-color:#fff}
+    .section{padding:115px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:45px}
+    .kicker{color:#aaa49a;font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+    h2{font-size:clamp(42px,6vw,70px);line-height:.98;margin:14px 0 0}
+    .intro{max-width:370px;color:var(--muted);font-size:13px;line-height:1.9}
+    .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+    .about-photo{min-height:530px;background:url('https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=85') center/cover;position:relative}
+    .about-photo:after{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.35)}
+    .about-copy p{color:var(--muted);font-size:14px;line-height:2;margin:24px 0}
+    .signature{font-family:var(--serif);font-style:italic;font-size:28px;color:#d7d3ca;margin-top:35px}
+    .services{background:#101010}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{min-height:340px;position:relative;overflow:hidden;background:#222}
+    .service img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;opacity:.68;transition:transform .7s}
+    .service:hover img{transform:scale(1.06)}
+    .service:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.86),transparent 75%)}
+    .service-copy{position:absolute;z-index:1;left:25px;right:25px;bottom:25px}
+    .service-copy small{font-size:9px;letter-spacing:.22em;color:#d4d0c8}
+    .service-copy h3{font-size:35px;margin:9px 0 0}
+    .gallery-grid{display:grid;grid-template-columns:1.1fr .9fr .9fr;grid-template-rows:240px 240px;gap:14px}
+    .gallery-grid img{width:100%;height:100%;object-fit:cover;filter:saturate(.72);transition:.5s}
+    .gallery-grid img:hover{filter:saturate(1);transform:scale(1.015)}
+    .gallery-grid .tall{grid-row:span 2}
+    .gallery-grid .wide{grid-column:span 2}
+    .quote{padding:95px 20px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .quote p{font-family:var(--serif);font-size:clamp(32px,5vw,56px);line-height:1.12;max-width:850px;margin:0 auto 25px}
+    .quote span{font-size:9px;letter-spacing:.25em;color:var(--muted);text-transform:uppercase}
+    .contact{background:#101010}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
+    .contact-info p{color:var(--muted);font-size:13px;line-height:1.9;max-width:360px}
+    .contact-line{margin-top:30px;color:#ddd;font-size:13px;line-height:2}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    form .full{grid-column:1/-1}
+    label{display:block;font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:#bcb8af;margin-bottom:9px}
+    input,textarea,select{width:100%;background:transparent;border:0;border-bottom:1px solid #555;color:#f4f0e8;padding:12px 0;outline:none;border-radius:0}
+    select option{background:#111}textarea{min-height:90px;resize:vertical}
+    form button{cursor:pointer;justify-self:start;margin-top:10px}
+    footer{padding:28px 0;color:#8e8981;font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+    .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .socials{display:flex;gap:22px}
+    @media(max-width:760px){
+      .wrap{width:min(100% - 34px,560px)}.nav{height:72px}nav{display:none;position:absolute;top:72px;left:0;right:0;padding:22px;background:#0d0d0d;flex-direction:column;gap:20px}.nav.open nav{display:flex}.menu{display:block}
+      .hero{min-height:700px;height:90vh}.hero:before{background-position:58% center}.hero-content{padding-top:80px}
+      .section{padding:78px 0}.section-head{display:block}.intro{margin-top:22px}.about-grid,.contact-grid{grid-template-columns:1fr;gap:35px}.about-photo{min-height:390px}
+      .service-grid{grid-template-columns:1fr}.service{min-height:310px}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:190px 190px 190px}.gallery-grid .tall{grid-row:span 2}.gallery-grid .wide{grid-column:span 2}
+      form{grid-template-columns:1fr}.full{grid-column:auto!important}.quote{padding:70px 10px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="wrap nav" id="nav">
+      <a class="brand" href="#home"><span class="brandmark">GM</span><span>GIBEON MEDIA</span></a>
+      <nav>
+        <a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
+      </nav>
+      <button class="menu" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">MENU</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-content">
+        <div class="eyebrow">Wedding · Portrait · Events</div>
+        <h1>Stories<br><span>in every frame.</span></h1>
+        <p>We capture honest emotions, beautiful details and unforgettable moments — turning the memories that matter into timeless photographs.</p>
+        <div class="actions"><a class="btn primary" href="#portfolio">Explore portfolio</a><a class="btn" href="#contact">Book a session</a></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-photo" role="img" aria-label="Wedding couple portrait"></div>
+        <div class="about-copy">
+          <div class="kicker">A little about us</div>
+          <h2>Moments pass.<br>Memories stay.</h2>
+          <p>GIBEON MEDIA is built around one simple belief: every story deserves to be remembered beautifully. From the quiet details to the biggest celebrations, we approach every frame with care, creativity and purpose.</p>
+          <p>Our style is cinematic, natural and timeless — made to bring you back to the feeling of the moment, every time you look.</p>
+          <div class="signature">GIBEON MEDIA</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">What we capture</div><h2>Our services</h2></div><p class="intro">From once-in-a-lifetime celebrations to the portraits that tell your story, we create imagery with meaning.</p></div>
+        <div class="service-grid">
+          <article class="service"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85" alt="Wedding photography"><div class="service-copy"><small>01 / CELEBRATIONS</small><h3>Wedding</h3></div></article>
+          <article class="service"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85" alt="Portrait photography"><div class="service-copy"><small>02 / PERSONAL STORIES</small><h3>Portrait</h3></div></article>
+          <article class="service"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85" alt="Event photography" onerror="this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85'"><div class="service-copy"><small>03 / EVERY OCCASION</small><h3>Events</h3></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Selected moments</div><h2>Portfolio</h2></div><p class="intro">A glimpse into the stories we love to tell. Replace these sample photographs with your own best work before publishing.</p></div>
+        <div class="gallery-grid">
+          <img class="tall" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=85" alt="Wedding couple">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85" alt="Portrait">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=85" alt="Event celebration">
+          <img class="wide" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85" alt="Wedding celebration">
+        </div>
+      </div>
+    </section>
+
+    <section class="quote"><p>“The best photographs don't just show how a moment looked. They bring back how it felt.”</p><span>GIBEON MEDIA · OUR APPROACH</span></section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-info">
+          <div class="kicker">Let's create something memorable</div>
+          <h2>Tell us<br>your story.</h2>
+          <p>Have a wedding, portrait session or event coming up? Send us a message and let's talk about your date.</p>
+          <div class="contact-line">WhatsApp: <a href="https://wa.me/919862191266" target="_blank" rel="noopener">+91 98621 91266</a><br>Instagram: <a href="https://www.instagram.com/haopu_hk/" target="_blank" rel="noopener">@haopu_hk</a><br>Location: Songpi, Kukiland</div>
+        </div>
+        <form id="bookingForm">
+          <div><label for="name">Your name</label><input id="name" name="name" required placeholder="Name"></div>
+          <div><label for="phone">Phone / WhatsApp</label><input id="phone" name="phone" required placeholder="Your number"></div>
+          <div><label for="service">Type of shoot</label><select id="service" name="service"><option>Wedding</option><option>Portrait</option><option>Event</option><option>Other</option></select></div>
+          <div><label for="date">Event date</label><input id="date" name="date" type="date"></div>
+          <div class="full"><label for="message">Tell us a little more</label><textarea id="message" name="message" placeholder="Your location, event details, or questions..."></textarea></div>
+          <div class="full"><button class="btn primary" type="submit">Send enquiry via WhatsApp</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-row"><span>© <span id="year"></span> GIBEON MEDIA. ALL RIGHTS RESERVED.</span><div class="socials"><a href="https://www.instagram.com/haopu_hk/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/919862191266" target="_blank" rel="noopener">WhatsApp</a></div><span>MADE WITH PURPOSE.</span></div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('bookingForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = new FormData(this);
+      const msg = `Hello GIBEON MEDIA! I'd like to make an enquiry.%0AName: ${encodeURIComponent(data.get('name'))}%0APhone: ${encodeURIComponent(data.get('phone'))}%0AService: ${encodeURIComponent(data.get('service'))}%0ADate: ${encodeURIComponent(data.get('date') || 'Not decided')}%0ADetails: ${encodeURIComponent(data.get('message') || '—')}`;
+      window.open(`https://wa.me/919862191266?text=${msg}`, '_blank');
+    });
+  </script>
+</body>
+</html>
